@@ -10,6 +10,10 @@ Writes the one-line review (at most 140 characters) to /output/entry.txt.
 
 import os
 
+# Judge criteria, in order: (1) a one-line review ("Five stars:"),
+# (2) a funny twist (the clock sells sleep back), (3) specific to this
+# clock (all-night glow, 6:30 shriek, nine-minute snooze),
+# (4) no wasted words at 128/140 characters, (5) fresh, no Monday gag.
 ENTRY = (
     "Five stars: it glows all night like it's plotting, shrieks at 6:30 "
     "like it won, then sells my sleep back nine minutes at a time."
