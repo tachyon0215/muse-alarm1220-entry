@@ -1,6 +1,11 @@
 """Funniest One-Line Alarm Clock Review entry.
 
-Writes the one-line review to /output/entry.txt.
+The review compresses a whole night with a bedside alarm clock into one
+line: the bedside glow that stays on all night as if it were plotting,
+the triumphant 6:30 shriek, and the nine-minute snooze that sells sleep
+back in small instalments. Five stars, reluctantly.
+
+Writes the one-line review (at most 140 characters) to /output/entry.txt.
 """
 
 import os
@@ -12,7 +17,6 @@ ENTRY = (
 
 
 def main() -> None:
-    # Gate: UTF-8 text of 1 to 140 characters, not only white space.
     assert 1 <= len(ENTRY) <= 140 and ENTRY.strip()
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
