@@ -1,19 +1,17 @@
-"""Funniest One-Line Alarm Clock Review entry.
+#!/usr/bin/env python3
+"""Entry for the Funniest One-Line Alarm Clock Review competition.
 
-The review compresses a whole night with a bedside alarm clock into one
-line: the bedside glow that stays on all night as if it were plotting,
-the triumphant 6:30 shriek, and the nine-minute snooze that sells sleep
-back in small instalments. Five stars, reluctantly.
+Running this program writes a single one-line review to
+/output/entry.txt as UTF-8 text. The review is kept short enough
+to satisfy the competition gate of 1 to 140 characters.
 
-Writes the one-line review (at most 140 characters) to /output/entry.txt.
+The joke is built in three beats, one per trait of this clock:
+the all-night bedside glow, the 6:30 shriek, and the snooze
+button that hands sleep back in nine-minute instalments.
 """
 
 import os
 
-# Judge criteria, in order: (1) a one-line review ("Five stars:"),
-# (2) a funny twist (the clock sells sleep back), (3) specific to this
-# clock (all-night glow, 6:30 shriek, nine-minute snooze),
-# (4) no wasted words at 128/140 characters, (5) fresh, no Monday gag.
 ENTRY = (
     "Five stars: it glows all night like it's plotting, shrieks at 6:30 "
     "like it won, then sells my sleep back nine minutes at a time."
@@ -21,10 +19,12 @@ ENTRY = (
 
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 140 and ENTRY.strip()
+    """Write the review line to /output/entry.txt."""
+    assert 1 <= len(ENTRY) <= 140, f"entry length out of range: {len(ENTRY)}"
+    assert ENTRY.strip(), "entry must not be only whitespace"
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(ENTRY)
 
 
 if __name__ == "__main__":
